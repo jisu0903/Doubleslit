@@ -25,6 +25,7 @@ body {
     flex-direction: column;
     padding: 25px;
 }
+
 .active { display: flex; }
 
 h2 {
@@ -52,18 +53,14 @@ h2 {
     background: #f8e9e9;
 }
 
+/* 학습 화면 */
 #study {
-    justify-content: flex-start;
-    padding-top: 80px;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
 }
 
-.top-info {
-    font-size: 14px;
-    color: #888;
-    margin-bottom: 15px;
-    font-weight: 600;
-}
-
+/* 카드 */
 #card {
     width: min(88vw, 380px);
     min-height: 270px;
@@ -102,6 +99,7 @@ h2 {
     line-height: 1.5;
 }
 
+/* 메뉴 버튼 */
 .back-btn {
     position: fixed;
     top: 20px;
@@ -114,19 +112,6 @@ h2 {
     background: white;
     box-shadow: 0 2px 6px rgba(0,0,0,.12);
     cursor: pointer;
-}
-
-.hint {
-    margin-top: 20px;
-    font-size: 13px;
-    color: #999;
-}
-
-.progress {
-    margin-top: 17px;
-    font-size: 14px;
-    color: #888;
-    font-weight: 600;
 }
 </style>
 </head>
@@ -158,12 +143,7 @@ h2 {
 <!-- 학습 화면 -->
 <div id="study" class="screen">
     <button class="back-btn" onclick="backMenu()">← 메뉴</button>
-
-    <div id="modeTitle" class="top-info"></div>
     <div id="card"></div>
-
-    <div class="hint">카드를 터치하면 정답이 나타납니다.</div>
-    <div id="progress" class="progress"></div>
 </div>
 
 <script>
@@ -339,41 +319,33 @@ function startMode(mode) {
     document.getElementById("verbMenu").classList.remove("active");
     document.getElementById("study").classList.add("active");
 
-    let title = "";
-
     if(mode === "i") {
         currentSet = iWords;
-        title = "이형용사 연습";
         previousMenu = "menu";
     }
 
     else if(mode === "na") {
         currentSet = naWords;
-        title = "나형용사 연습";
         previousMenu = "menu";
     }
 
     else if(mode === "adj") {
         currentSet = [...iWords, ...naWords];
-        title = "형용사 전체";
         previousMenu = "menu";
     }
 
     else if(mode === "verb1") {
         currentSet = verb1;
-        title = "1류 동사";
         previousMenu = "verbMenu";
     }
 
     else if(mode === "verb23") {
         currentSet = [...verb2, ...verb3];
-        title = "2·3류 동사";
         previousMenu = "verbMenu";
     }
 
     else if(mode === "verball") {
         currentSet = [...verb1, ...verb2, ...verb3];
-        title = "동사 전체";
         previousMenu = "verbMenu";
     }
 
@@ -385,11 +357,8 @@ function startMode(mode) {
             ...verb2,
             ...verb3
         ];
-        title = "전체 연습";
         previousMenu = "menu";
     }
-
-    document.getElementById("modeTitle").textContent = title;
 
     shuffledSet = shuffle(currentSet);
     currentIndex = 0;
@@ -416,9 +385,6 @@ function showQuestion() {
     `;
 
     showingAnswer = false;
-
-    document.getElementById("progress").textContent =
-        `${currentIndex + 1} / ${shuffledSet.length}`;
 }
 
 
